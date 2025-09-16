@@ -1,46 +1,24 @@
 <template>
   <div ref="scrollBoard" class="dv-scroll-board">
-    <div v-if="state.header.length && state.mergedConfig" class="header" :style="`background-color: ${state.mergedConfig.headerBGC};`">
-      <div
-        v-for="(headerItem, i) in state.header"
-        :key="`${headerItem}${i}`"
-        class="header-item"
-        :style="`
+    <div v-if="state.header.length && state.mergedConfig" class="header"
+      :style="`background-color: ${state.mergedConfig.headerBGC};`">
+      <div v-for="(headerItem, i) in state.header" :key="`${headerItem}${i}`" class="header-item" :style="`
           height: ${state.mergedConfig.headerHeight}px;
           line-height: ${state.mergedConfig.headerHeight}px;
           width: ${state.widths[i]}px;
-        `"
-        :align="state.aligns[i]"
-        v-html="headerItem"
-      />
+        `" :align="state.aligns[i]" v-html="headerItem" />
     </div>
 
-    <div
-      v-if="state.mergedConfig"
-      class="rows"
-      :style="`height: ${height - (state.header.length ? state.mergedConfig.headerHeight : 0)}px;`"
-    >
-      <div
-        v-for="(row, ri) in state.rows"
-        :key="`${row.toString()}${row.scroll}`"
-        class="row-item"
-        :style="`
+    <div v-if="state.mergedConfig" class="rows"
+      :style="`height: ${height - (state.header.length ? state.mergedConfig.headerHeight : 0)}px;`">
+      <div v-for="(row, ri) in state.rows" :key="`${row.toString()}${row.scroll}`" class="row-item" :style="`
           height: ${state.heights[ri]}px;
           line-height: ${state.heights[ri]}px;
           background-color: ${state.mergedConfig[row.rowIndex % 2 === 0 ? 'evenRowBGC' : 'oddRowBGC']};
-        `"
-      >
-        <div
-          v-for="(ceil, ci) in row.ceils"
-          :key="`${ceil}${ri}${ci}`"
-          class="ceil"
-          :style="`width: ${state.widths[ci]}px;`"
-          :align="state.aligns[ci]"
-          @click="handleClick(ri, ci, row, ceil)"
-          @mouseenter="handleHover(true, ri, ci, row, ceil)"
-          @mouseleave="handleHover(false)"
-          v-html="ceil"
-        />
+        `">
+        <div v-for="(ceil, ci) in row.ceils" :key="`${ceil}${ri}${ci}`" class="ceil"
+          :style="`width: ${state.widths[ci]}px;`" :align="state.aligns[ci]" @click="handleClick(ri, ci, row, ceil)"
+          @mouseenter="handleHover(true, ri, ci, row, ceil)" @mouseleave="handleHover(false)" v-html="ceil" />
       </div>
     </div>
   </div>
@@ -77,6 +55,12 @@ const state = reactive({
      * @default data = []
      */
     data: [],
+    /**
+     * @description Board data
+     * @type {Array<Object>}
+     * @default originalData = []
+     */
+    originalData: [],
     /**
      * @description Row num
      * @type {number}
@@ -195,13 +179,20 @@ defineExpose({
   updateRows,
 })
 
+//获取原始行数据方法
+function getOriginalRow(rowIndex) {
+  return state.mergedConfig.originalData.length ? state.mergedConfig.originalData[rowIndex] : null
+}
+
 function handleClick(ri, ci, row, ceil) {
   const { ceils, rowIndex } = row
+
   emitEvent('click', {
     row: ceils,
     ceil,
     rowIndex,
     columnIndex: ci,
+    originalRow: getOriginalRow(rowIndex) // 额外返回原始多字段数据
   })
 }
 
@@ -213,6 +204,7 @@ function handleHover(enter, ri, ci, row, ceil) {
       ceil,
       rowIndex,
       columnIndex: ci,
+      originalRow: getOriginalRow(rowIndex) // 额外返回原始多字段数据
     })
   }
   if (!state.mergedConfig.hoverPause)
