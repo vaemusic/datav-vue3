@@ -58,6 +58,7 @@ import demo3 from './demo3.vue'
 :-: | :-: | :-: | :-: | :-: 
 header |	表头数据 |	`Array<String>` |	--- |	`[]`
 data |	表数据 |	`Array<Array>` |	--- |	`[]`
+originalData |	表原始数据 |	`Array` |	--- |	`[]`
 rowNum |	表行数 |	Number |	--- |	5
 headerBGC |	表头背景色 |	String |	--- |	'#00BAFF'
 oddRowBGC |	奇数行背景色 |	String |	--- |	'#003B51'
@@ -87,6 +88,7 @@ hoverPause |	悬浮暂停轮播 |	Boolean |	--- |	true
 参数 | 说明 | 类型 | 可选值 | 默认值 
 :-: | :-: | :-: | :-: | :-: 
 row |	所在行数据 |	`Array<String>` |	--- |	---
+originalRow |	所在行原始数据 |	`object` |	--- |	null
 ceil |	单元格数据 |	`Array<Array>` |	--- |	`[]`
 rowIndex |	行索引 |	Number |	--- |	---
 columnIndex |	列索引 |	Number |	--- |	---
